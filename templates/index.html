@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>King Professional Salon — Men's Grooming</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F4E4A6;
+            --gold-dim: #9A7B24;
+            --black: #0A0A0A;
+            --panel: #141414;
+            --text: #EAE6DA;
+            --text-muted: #A9A496;
+        }
+        * { box-sizing: border-box; }
+        ::selection {
+            background: rgba(212, 175, 55, 0.35);
+            color: #F4E4A6;
+        }
+        ::-moz-selection {
+            background: rgba(212, 175, 55, 0.35);
+            color: #F4E4A6;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+            color: var(--text);
+            background-color: var(--black);
+            background-image:
+                radial-gradient(ellipse at 15% 10%, rgba(255,255,255,0.04) 0%, transparent 45%),
+                radial-gradient(ellipse at 85% 30%, rgba(255,255,255,0.03) 0%, transparent 40%),
+                radial-gradient(ellipse at 40% 80%, rgba(255,255,255,0.025) 0%, transparent 50%),
+                linear-gradient(115deg, transparent 49.7%, rgba(160,160,160,0.05) 49.8%, rgba(160,160,160,0.05) 50%, transparent 50.2%),
+                linear-gradient(65deg, transparent 29.8%, rgba(140,140,140,0.04) 30%, rgba(140,140,140,0.04) 30.4%, transparent 30.6%),
+                linear-gradient(175deg, transparent 69.9%, rgba(120,120,120,0.05) 70%, rgba(120,120,120,0.05) 70.15%, transparent 70.3%),
+                radial-gradient(ellipse at 70% 60%, #141414 0%, #0A0A0A 70%);
+            background-attachment: fixed;
+        }
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+        h2 {
+            font-size: 36px;
+            margin: 0 0 10px 0;
+        }
+
+        /* ---------- Header ---------- */
+        header {
+            background: rgba(10, 10, 10, 0.92);
+            backdrop-filter: blur(8px);
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid var(--gold-dim);
+        }
+        .salon-name-container {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            line-height: 1;
+            margin-right: 20px;
+        }
+        /* SVG logo */
+        .logo-svg {
+            height: 56px;
+            width: auto;
+        }
+        @media (max-width: 860px) {
+            .logo-svg { height: 44px; }
+        }
+        @media (max-width: 480px) {
+            .logo-svg { height: 36px; }
+        }
+        nav {
+            display: flex;
+            gap: 15px;
+            flex-wrap: nowrap;
+            margin-right: 15px;
+        }
+        /* Nav underline animation */
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 400;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 6px 8px;
+            white-space: nowrap;
+            position: relative;
+            transition: color 0.25s ease;
+        }
+        nav a::after {
+            content: "";
+            position: absolute;
+            left: 50%; bottom: 2px;
+            width: 0; height: 1px;
+            background: var(--gold);
+            transform: translateX(-50%);
+            transition: width 0.3s ease;
+        }
+        nav a:hover { color: var(--gold); }
+        nav a:hover::after { width: 80%; }
+
+        /* ---------- Dividers ---------- */
+        .divider {
+            width: 220px;
+            height: 1px;
+            margin: 18px auto;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            transform: scaleX(0);
+            transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .revealed .divider { transform: scaleX(1); }
+
+        /* ---------- Scroll reveal ---------- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .divider.revealed {
+            opacity: 1;
+            transform: scaleX(1);
+        }
+        .reveal:nth-child(2) { transition-delay: 0.12s; }
+        .reveal:nth-child(3) { transition-delay: 0.24s; }
+        .reveal:nth-child(4) { transition-delay: 0.36s; }
+
+        /* ---------- Hero ---------- */
+        .hero {
+            min-height: 92vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            background-image:
+                linear-gradient(rgba(10,10,10,0.75), rgba(10,10,10,0.88)),
+                url("/static/images/background%20image.png");
+            background-size: cover;
+            background-position: center;
+        }
+        .hero-tag {
+            letter-spacing: 0.45em;
+            text-transform: uppercase;
+            font-size: 13px;
+            color: var(--gold-light);
+            margin: 0 0 18px;
+        }
+        .hero h2 {
+            font-size: 58px;
+            margin: 0;
+            line-height: 1.2;
+        }
+        .hero h2 em { font-style: italic; }
+        .hero p {
+            max-width: 560px;
+            color: var(--text);
+            font-weight: 300;
+            line-height: 1.9;
+            margin: 24px 0 36px;
+        }
+        .hero-btn {
+            display: inline-block;
+            padding: 15px 44px;
+            text-decoration: none;
+            color: #111;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, var(--gold-dim), var(--gold), var(--gold-light));
+            border: none;
+            cursor: pointer;
+            transition: box-shadow 0.35s ease, transform 0.35s ease, filter 0.35s ease;
+        }
+        .hero-btn:hover {
+            filter: brightness(1.1);
+            box-shadow: 0 0 28px rgba(212, 175, 55, 0.45);
+            transform: translateY(-2px);
+        }
+
+        /* ---------- Sections ---------- */
+        section {
+            padding: 70px 50px;
+            text-align: center;
+            scroll-margin-top: 80px;
+        }
+        section p {
+            color: var(--text-muted);
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        /* ---------- About ---------- */
+        .about-grid {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            max-width: 1000px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+        .about-grid .text { flex: 1 1 320px; text-align: left; }
+        .about-grid .img  { flex: 1 1 320px; }
+        .framed {
+            border: 1px solid var(--gold-dim);
+            padding: 10px;
+        }
+        .framed img {
+            display: block;
+            width: 100%;
+            height: 340px;
+            object-fit: cover;
+            filter: saturate(0.85) contrast(1.05);
+        }
+        .about-grid .text p { text-align: left; }
+
+        /* ---------- Services ---------- */
+        .services {
+            background: linear-gradient(180deg, rgba(20,20,20,0.85), rgba(20,20,20,0.85));
+            border-top: 1px solid rgba(212, 175, 55, 0.25);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+        }
+        /* ---------- Services ---------- */
+        .services {
+            background: linear-gradient(180deg, rgba(20,20,20,0.85), rgba(20,20,20,0.85));
+            border-top: 1px solid rgba(212, 175, 55, 0.25);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+        }
+        .services-list {
+            display: flex;
+            justify-content: center;
+            gap: 36px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        /* --- Staggered entry: each card fades + rises with delay --- */
+        .service-card {
+            width: 220px;
+            text-align: center;
+            padding: 0 10px 16px;
+            background: none;
+            border: none;
+            cursor: default;
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22,1,0.36,1);
+        }
+        .service-card.in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* stagger delays 1-7 */
+        .service-card:nth-child(1) { transition-delay: 0.05s; }
+        .service-card:nth-child(2) { transition-delay: 0.15s; }
+        .service-card:nth-child(3) { transition-delay: 0.25s; }
+        .service-card:nth-child(4) { transition-delay: 0.35s; }
+        .service-card:nth-child(5) { transition-delay: 0.45s; }
+        .service-card:nth-child(6) { transition-delay: 0.55s; }
+        .service-card:nth-child(7) { transition-delay: 0.65s; }
+
+        /* --- Image wrap --- */
+        .service-img-wrap {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 16px;
+            border-radius: 50%;
+            overflow: visible;
+        }
+
+        /* Spinning gold ring on hover */
+        .service-img-wrap::before {
+            content: "";
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            background: conic-gradient(var(--gold) 0deg, transparent 120deg, var(--gold-dim) 240deg, transparent 360deg);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            animation: spin-ring 3s linear infinite paused;
+            z-index: 0;
+        }
+        .service-card:hover .service-img-wrap::before {
+            opacity: 1;
+            animation-play-state: running;
+        }
+        @keyframes spin-ring {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Black mask between ring and image */
+        .service-img-wrap::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: var(--black);
+            transform: scale(0.955);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* --- Pulse ring on first scroll-entry --- */
+        @keyframes pulse-once {
+            0%   { box-shadow: 0 0 0 0 rgba(212,175,55,0.55); }
+            60%  { box-shadow: 0 0 0 14px rgba(212,175,55,0); }
+            100% { box-shadow: 0 0 0 0 rgba(212,175,55,0); }
+        }
+        .service-card.pulse img {
+            animation: pulse-once 0.9s ease-out forwards;
+        }
+
+        /* --- Shimmer sweep on hover --- */
+        .service-img-wrap .shimmer {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            overflow: hidden;
+            z-index: 2;
+            pointer-events: none;
+        }
+        .service-img-wrap .shimmer::after {
+            content: "";
+            position: absolute;
+            top: -50%; left: -80%;
+            width: 50%; height: 200%;
+            background: linear-gradient(105deg, transparent, rgba(255,255,255,0.22), transparent);
+            transform: skewX(-15deg);
+            transition: left 0s;
+        }
+        .service-card:hover .service-img-wrap .shimmer::after {
+            left: 140%;
+            transition: left 0.6s ease;
+        }
+
+        /* --- Image itself --- */
+        .service-card img {
+            position: relative;
+            z-index: 2;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--gold-dim);
+            display: block;
+            filter: saturate(0.88) contrast(1.05);
+            transition: transform 0.5s cubic-bezier(0.22,1,0.36,1),
+                        filter 0.5s ease,
+                        border-color 0.4s ease,
+                        box-shadow 0.4s ease;
+        }
+        .service-card:hover img {
+            transform: scale(1.06);
+            filter: saturate(1.1) contrast(1.08);
+            border-color: var(--gold);
+            box-shadow: 0 0 26px rgba(212,175,55,0.35);
+        }
+
+        /* --- Labels --- */
+        .service-card .name {
+            color: var(--gold-light);
+            font-family: 'Playfair Display', serif;
+            font-size: 17px;
+            margin-bottom: 6px;
+            transition: color 0.3s ease;
+        }
+        .service-card:hover .name { color: var(--gold); }
+        .service-card .price {
+            color: var(--text-muted);
+            font-size: 13px;
+            letter-spacing: 0.15em;
+            transition: color 0.3s ease;
+        }
+        .service-card:hover .price { color: var(--text); }
+
+        /* ---------- Booking ---------- */
+        #appointment form {
+            max-width: 500px;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        #appointment input,
+        #appointment select {
+            padding: 12px 14px;
+            font-size: 15px;
+            font-family: 'Montserrat', sans-serif;
+            background: var(--panel);
+            color: var(--text);
+            border: 1px solid var(--gold-dim);
+            border-radius: 0;
+            outline: none;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        #appointment input:focus,
+        #appointment select:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.15);
+        }
+        #appointment input::placeholder { color: var(--text-muted); }
+        #appointment input[type="date"], #appointment input[type="time"] { color-scheme: dark; }
+        #appointment button {
+            padding: 14px;
+            font-size: 15px;
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, var(--gold-dim), var(--gold), var(--gold-light));
+            color: #111;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: box-shadow 0.35s ease, transform 0.35s ease, filter 0.35s ease;
+        }
+        #appointment button:hover {
+            filter: brightness(1.1);
+            box-shadow: 0 0 26px rgba(212, 175, 55, 0.45);
+            transform: translateY(-2px);
+        }
+        #confirmationMessage {
+            color: var(--gold-light);
+            font-weight: 500;
+            margin-top: 20px;
+            display: none;
+            letter-spacing: 0.05em;
+        }
+
+        /* ---------- Gallery ---------- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 22px;
+            max-width: 1100px;
+            margin: 30px auto 0;
+        }
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            height: 260px;
+        }
+        .gallery-item img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            filter: saturate(0.85) contrast(1.05);
+            transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.7s ease;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.08);
+            filter: saturate(1.05);
+        }
+        .gallery-item::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border: 1px solid transparent;
+            transition: border-color 0.5s ease, inset 0.5s ease;
+            pointer-events: none;
+        }
+        .gallery-item:hover::after {
+            border-color: var(--gold);
+            inset: 8px;
+        }
+
+        /* ---------- Testimonials ---------- */
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 26px;
+            max-width: 1000px;
+            margin: 30px auto 0;
+        }
+        .testimonial {
+            padding: 32px 28px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            background: rgba(20,20,20,0.85);
+            font-style: italic;
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            color: var(--text);
+            line-height: 1.8;
+            position: relative;
+            transition: border-color 0.35s ease, transform 0.35s ease;
+        }
+        .testimonial:hover {
+            border-color: var(--gold);
+            transform: translateY(-4px);
+        }
+        .testimonial .quote-mark {
+            font-size: 44px;
+            color: var(--gold);
+            font-style: normal;
+            line-height: 1;
+            display: block;
+            margin-bottom: 8px;
+            font-family: 'Playfair Display', serif;
+        }
+        .testimonial .who {
+            display: block;
+            margin-top: 16px;
+            font-family: 'Montserrat', sans-serif;
+            font-style: normal;
+            font-size: 13px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gold-light);
+        }
+        .testimonial .stars {
+            color: var(--gold);
+            letter-spacing: 3px;
+            font-size: 14px;
+            display: block;
+            margin-top: 10px;
+        }
+        .testimonial .when {
+            display: block;
+            margin-top: 4px;
+            font-family: 'Montserrat', sans-serif;
+            font-style: normal;
+            font-size: 11px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+        .rating-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin: 6px auto 0;
+            padding: 10px 26px;
+            border: 1px solid var(--gold-dim);
+            background: rgba(10,10,10,0.6);
+        }
+        .rating-badge .value {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            color: var(--gold);
+            line-height: 1;
+        }
+        .rating-badge .stars {
+            color: var(--gold);
+            letter-spacing: 3px;
+            font-size: 16px;
+        }
+        .rating-badge .count {
+            font-size: 12px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+        .google-note {
+            margin-top: 22px;
+            font-size: 12px;
+            color: var(--text-muted);
+            letter-spacing: 0.08em;
+        }
+        .google-note a { color: var(--gold); text-decoration: none; border-bottom: 1px solid var(--gold-dim); }
+
+        /* ---------- Contact / Footer ---------- */
+        .contact {
+            background: linear-gradient(180deg, rgba(20,20,20,0.85), rgba(20,20,20,0.85));
+            border-top: 1px solid rgba(212, 175, 55, 0.25);
+        }
+        /* ---------- Mobile menu toggle ---------- */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: 1px solid var(--gold-dim);
+            color: var(--gold);
+            font-size: 20px;
+            padding: 6px 12px;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 860px) {
+            .menu-toggle { display: block; }
+            nav {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                max-width: 320px;
+                height: 100vh;
+                flex-direction: column;
+                justify-content: flex-start;
+                gap: 0;
+                margin: 0;
+                padding: 90px 30px 30px;
+                background: rgba(10, 10, 10, 0.98);
+                border-left: 1px solid var(--gold-dim);
+                transition: right 0.35s ease;
+                z-index: 999;
+            }
+            nav.open { right: 0; }
+            nav a {
+                padding: 16px 0;
+                font-size: 15px;
+                border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+                width: 100%;
+                display: block;
+            }
+            nav a::after { display: none; }
+            .nav-overlay {
+                display: none;
+                position: fixed;
+                inset: 0;
+                background: rgba(0,0,0,0.6);
+                z-index: 998;
+            }
+            .nav-overlay.show { display: block; }
+            .salon-name { font-size: 24px; }
+            .sub-text { font-size: 13px; }
+            .hero h2 { font-size: 38px; }
+            .hero-tag { font-size: 11px; letter-spacing: 0.3em; }
+            section { padding: 50px 22px; }
+            .about-grid { gap: 30px; }
+            .framed img { height: 260px; }
+            h2 { font-size: 28px; }
+        }
+        @media (max-width: 480px) {
+            .hero h2 { font-size: 30px; }
+            .hero p { font-size: 14px; }
+            .hero-btn { padding: 13px 30px; }
+            .rating-badge { flex-direction: column; gap: 6px; text-align: center; }
+            .gallery-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
+            .gallery-item { height: 180px; }
+            #appointment input, #appointment select { font-size: 16px; }
+            .service-card { max-width: 100%; width: calc(50% - 10px); }
+            .services-list {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                -webkit-overflow-scrolling: touch;
+                justify-content: flex-start;
+                padding: 10px 18px 20px;
+                gap: 20px;
+                scrollbar-width: none;
+            }
+            .services-list::-webkit-scrollbar { display: none; }
+            .service-card {
+                flex: 0 0 160px;
+                scroll-snap-align: center;
+                width: 160px;
+            }
+            .service-img-wrap, .service-card img { width: 140px; height: 140px; }
+            section { padding: 45px 18px; }
+            footer { padding: 20px 22px; }
+        }
+        footer {
+            text-align: center;
+            padding: 25px 50px;
+            color: var(--text-muted);
+            font-size: 13px;
+            letter-spacing: 0.1em;
+            border-top: 1px solid rgba(212, 175, 55, 0.25);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="salon-name-container">
+            <h1 class="salon-name">King Professional</h1>
+            <span class="sub-text">Skin &amp; Hair Care Salon</span>
+        </div>
+        <nav id="navMenu">
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#testimonials">Testimonials</a>
+            <a href="#contact">Contact</a>
+            <a href="#appointment">Book Now</a>
+        </nav>
+        <button class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false">&#9776;</button>
+    </header>
+    <div class="nav-overlay" id="navOverlay"></div>
+
+    <div class="hero">
+        <p class="hero-tag">Est. 2010 &middot; Men's Grooming Atelier</p>
+        <h2>Sharp Looks,<br><em>Sharper Craft.</em></h2>
+        <p>Precision haircuts, sculpted beards, and the classic hot-towel shave. Master barbers, premium products, and an atmosphere of quiet luxury.</p>
+        <a class="hero-btn" href="#appointment">Book Your Chair</a>
+    </div>
+
+    <section id="about">
+        <div class="about-grid">
+            <div class="text">
+                <h2 class="reveal">About Us</h2>
+                <div class="reveal" style="width: 220px; height: 1px; margin: 18px 0; background: linear-gradient(90deg, var(--gold), transparent);"></div>
+                <p class="reveal">At King Professional, we believe a good haircut changes how a man feels and carries himself. Our barbers combine classic skills with modern styles to give you the look you want.</p>
+                <p class="reveal">Every visit is a relaxing experience: a hot towel, a clean shave, and a perfect finish — all in a calm, classy setting of black and gold.</p>
+                <div class="reveal" style="margin-top: 26px; padding: 22px 24px; border: 1px solid rgba(212, 175, 55, 0.35); background: rgba(10,10,10,0.6);">
+                    <div style="font-family: 'Playfair Display', serif; font-size: 22px; color: var(--gold-light);">Saranraj</div>
+                    <div style="font-size: 12px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin: 4px 0 10px;">Master Stylist &middot; 17 Years of Craft</div>
+                    <div style="font-size: 14px; color: var(--text-muted); line-height: 1.8; text-align: left;">The hands behind the chair. Honest with advice, precise with the blade, and trusted by generations of regulars — from a four-year-old's first designer cut to the sharpest fade in town.</div>
+                </div>
+            </div>
+            <div class="img reveal">
+                <div class="framed">
+                    <img src="https://images.unsplash.com/photo-1532710093739-9470acff878f?w=800&q=80" alt="Master barber at King Professional Saloon">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="services">
+        <h2 class="reveal">Our Services &amp; Pricing</h2>
+        <div class="divider reveal"></div>
+        <div class="services-list">
+            <div class="service-card">
+                <div class="service-img-wrap"><img src="/static/images/1_haircut.png" alt="Haircut & Styling"><div class="shimmer"></div></div>
+                <div class="name">Haircut &amp; Styling</div>
+                <div class="price">₹200</div>
+            </div>
+            <div class="service-card">
+                <div class="service-img-wrap"><img src="/static/images/2_detan.png" alt="De-Tan Treatment"><div class="shimmer"></div></div>
+                <div class="name">De-Tan Treatment</div>
+                <div class="price">₹400</div>
+            </div>
+            <div class="service-card">
+                <div class="service-img-wrap"><img src="/static/images/3_hair_coloring.png" alt="Hair Colour"><div class="shimmer"></div></div>
+                <div class="name">Hair Colour</div>
+                <div class="price">from ₹700</div>
+            </div>
+            <div class="service-card">
+                <div class="service-img-wrap"><img src="/static/images/4_facial_scrub.png" alt="Men's Facial"><div class="shimmer"></div></div>
+                <div class="name">Men's Facial</div>
+                <div class="price">₹500</div>
+            </div>
+            <div class="service-card">
+                <div class="service-img-wrap"><img src="/static/images/5_facial_massage.png" alt="Facial Massage"><div class="shimmer"></div></div>
+                <div class="name">Facial Massage</div>
+                <div class="price">₹350</div>
+            </div>
+            <div class="service-card">
+                <div class="service-img-wrap"><img src="/static/images/6_hairwash.png" alt="Hair Wash"><div class="shimmer"></div></div>
+                <div class="name">Hair Wash</div>
+                <div class="price">₹150</div>
+            </div>
+            <div class="service-card">
+                <div class="service-img-wrap"><img src="/static/images/7_hair_styling.png" alt="Hair Styling"><div class="shimmer"></div></div>
+                <div class="name">Hair Styling</div>
+                <div class="price">₹250</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="appointment">
+        <h2 class="reveal">Book an Appointment</h2>
+        <div class="divider reveal"></div>
+        <form id="appointmentForm" class="reveal">
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Your Email" required>
+            <input type="tel" name="phone" placeholder="Your Phone Number" required>
+            <select name="service" required>
+                <option value="">Select a Service</option>
+                <option value="haircut">Haircut &amp; Styling</option>
+                <option value="beard">Beard Sculpting &amp; Shave</option>
+                <option value="facial">Men's Facial</option>
+                <option value="detan">De-Tan Treatment</option>
+                <option value="haircolour">Hair Colour</option>
+                <option value="facialmassage">Facial Massage</option>
+                <option value="hairwash">Hair Wash</option>
+                <option value="hairstyling">Hair Styling</option>
+            </select>
+            <input type="date" name="date" required>
+            <input type="time" name="time" required>
+            <button type="submit">Book Now</button>
+        </form>
+        <p id="confirmationMessage">
+            Your appointment request has been sent!
+        </p>
+    </section>
+
+    <section id="gallery">
+        <h2 class="reveal">Gallery</h2>
+        <div class="divider reveal"></div>
+        <p class="reveal">A showcase of our craft.</p>
+        <div class="gallery-grid">
+            <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=800&q=80" alt="Barber blow-drying hair"></div>
+            <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=800&q=80" alt="Straight razor shave"></div>
+            <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=800&q=80" alt="Man in barber chair"></div>
+            <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1583001931096-959e9a1a6223?w=800&q=80" alt="Precision haircut"></div>
+            <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=800&q=80" alt="Men's facial treatment"></div>
+            <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800&q=80" alt="Salon interior"></div>
+            <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1489392191049-fc10c97e64b6?w=800&q=80" alt="Classic barbershop"></div>
+            <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=800&q=80" alt="Scissor cut styling"></div>
+        </div>
+    </section>
+
+    <section id="testimonials">
+        <h2 class="reveal">What Our Clients Say</h2>
+        <div class="divider reveal"></div>
+        <div id="ratingBadge" class="rating-badge">
+            <span class="value">5.0</span>
+            <span class="stars">★★★★★</span>
+            <span class="count">Google Reviews</span>
+        </div>
+        <div class="testimonial-grid" id="reviewGrid">
+            <div class="testimonial reveal">
+                <span class="quote-mark">&ldquo;</span>
+                17 years of experience, plays very well. Best customer support by the owner. If you visit here, surely have a haircut with Saranraj. All types of services available: haircut, facial, de-tan, hair colour and more!
+                <span class="stars">★★★★★</span>
+                <span class="who">Logesh O.</span>
+            </div>
+            <div class="testimonial reveal">
+                <span class="quote-mark">&ldquo;</span>
+                It's great... In our area he is a wonderful stylist. Trying new trends and youngsters really enjoy it. My kid is 4 years old — the stylist tried new designs on his head. Handles it safely.
+                <span class="stars">★★★★★</span>
+                <span class="who">K. Devi</span>
+            </div>
+            <div class="testimonial reveal">
+                <span class="quote-mark">&ldquo;</span>
+                Nowadays spending too much on salons has become a trend, but the output is rarely satisfying. At this place he nailed it at normal cost. Best place for men's hair styling.
+                <span class="stars">★★★★★</span>
+                <span class="who">Brian F.</span>
+            </div>
+            <div class="testimonial reveal">
+                <span class="quote-mark">&ldquo;</span>
+                Very honest person. Doesn't recommend anything that's not required and does top-notch work. Say your requirements and he will take care of the rest. The salon is always filled, so be prepared to wait on weekends.
+                <span class="stars">★★★★★</span>
+                <span class="who">John G. Samuel</span>
+            </div>
+            <div class="testimonial reveal">
+                <span class="quote-mark">&ldquo;</span>
+                Superb salon for haircuts. Mr. Saranraj is a professional hairstylist — you can give him your hair without any worry!
+                <span class="stars">★★★★★</span>
+                <span class="who">Hari H.</span>
+            </div>
+            <div class="testimonial reveal">
+                <span class="quote-mark">&ldquo;</span>
+                He is a professional, that's all to say. You can go there for a safe, hygienic haircut, and the cost is very reasonable for such high-quality work. Simply awesome.
+                <span class="stars">★★★★★</span>
+                <span class="who">Johnson M.</span>
+            </div>
+            <div class="testimonial reveal">
+                <span class="quote-mark">&ldquo;</span>
+                King Professional Salon is the best salon — they make us modern and stylish, and they are very professional in their business. Visit King Professional Salon for a handsome and stylish changeover!
+                <span class="stars">★★★★★</span>
+                <span class="who">Abraham R.</span>
+            </div>
+        </div>
+        <p class="google-note" id="googleNote">
+            Real reviews from our customers on Google
+        </p>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2 class="reveal">Contact Us</h2>
+        <div class="divider reveal"></div>
+        <p class="reveal">Email: salon@example.com &nbsp;|&nbsp; Phone: 97910 56345</p>
+        <p class="reveal">Visit us for a consultation and let our barbers craft your perfect look.</p>
+    </section>
+
+    <footer>&copy; 2026 King Professional Salon &mdash; Men's Grooming Atelier</footer>
+</body>
+<script>
+    // Scroll reveal: fade-and-rise with stagger, and draw-in dividers
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('revealed');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal, .divider').forEach(el => observer.observe(el));
+
+    // Services: staggered entry + one-time pulse ring per card
+    const serviceObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('in');
+                // Pulse fires once, 10ms after the card finishes fading in
+                const delay = parseFloat(getComputedStyle(entry.target).transitionDelay) * 1000 + 750;
+                setTimeout(() => {
+                    entry.target.classList.add('pulse');
+                    setTimeout(() => entry.target.classList.remove('pulse'), 950);
+                }, delay);
+                serviceObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.2 });
+    document.querySelectorAll('.service-card').forEach(el => serviceObserver.observe(el));
+
+    // Mobile menu
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+    const navOverlay = document.getElementById('navOverlay');
+    function closeMenu() {
+        navMenu.classList.remove('open');
+        navOverlay.classList.remove('show');
+        menuToggle.setAttribute('aria-expanded', 'false');
+    }
+    menuToggle.addEventListener('click', () => {
+        const open = navMenu.classList.toggle('open');
+        navOverlay.classList.toggle('show', open);
+        menuToggle.setAttribute('aria-expanded', String(open));
+    });
+    navOverlay.addEventListener('click', closeMenu);
+    navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+
+    // Load live Google reviews
+    function starString(n) {
+        n = Math.round(n || 0);
+        return '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n);
+    }
+    fetch('/reviews')
+        .then(r => r.json().then(data => ({ ok: r.ok, data })))
+        .then(({ ok, data }) => {
+            if (!ok || !data.reviews || data.reviews.length === 0) return;
+            const grid = document.getElementById('reviewGrid');
+            grid.innerHTML = '';
+            data.reviews.forEach(rev => {
+                const card = document.createElement('div');
+                card.className = 'testimonial';
+                card.innerHTML =
+                    '<span class="quote-mark">&ldquo;</span>' +
+                    (rev.text || 'Rated us on Google.') +
+                    '<span class="stars">' + starString(rev.rating) + '</span>' +
+                    '<span class="who">' + (rev.author || 'Google User') + '</span>' +
+                    '<span class="when">' + (rev.relative_time || '') + '</span>';
+                grid.appendChild(card);
+            });
+            const s = data.summary || {};
+            if (s.rating) {
+                document.getElementById('ratingValue').textContent = s.rating.toFixed(1);
+                document.getElementById('ratingStars').textContent = starString(s.rating);
+                document.getElementById('ratingCount').textContent = (s.total || '') + ' Google reviews';
+                document.getElementById('ratingBadge').style.display = 'inline-flex';
+            }
+            if (s.mapsUri) {
+                document.getElementById('mapsLink').href = s.mapsUri;
+                document.getElementById('googleNote').style.display = 'block';
+            }
+        })
+        .catch(() => { /* keep placeholder reviews */ });
+
+    document.getElementById("appointmentForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+        const form = e.target;
+        const formData = new FormData(form);
+        const data = Object.fromEntries(formData);
+
+        fetch("/send-email", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+        })
+        .then(response => response.json())
+        .then(result => {
+            alert(result.message);
+            if (result.message === "Email sent successfully") {
+                document.getElementById("confirmationMessage").style.display = "block";
+                form.reset();
+            }
+        })
+        .catch(error => {
+            alert("Something went wrong!");
+            console.error(error);
+        });
+    });
+</script>
+
+</html>
